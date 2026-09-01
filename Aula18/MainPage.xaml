@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aula18.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Label Text="Desafio Matemático"
+                   FontSize="32"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   TextColor="{StaticResource Levi}"/>
+            <Image Source="mathlogo.png" 
+                   Aspect="Center"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+            <Label Text="Resolva a equação abaixo:"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Label x:Name="lb1" FontSize="30" Text="5 " FontAttributes="Bold" TextColor="#4287f5"/>
+                <Label x:Name="lb2" FontSize="30" Text="x" FontAttributes="Bold" TextColor="#4287f5"/>
+                <Label x:Name="lb3" FontSize="30" Text=" 5" FontAttributes="Bold" TextColor="#4287f5"/>
+            </HorizontalStackLayout>
+
+                    <Entry x:Name="txR"
+                           Placeholder="Digite a resposta aqui"
+                           Keyboard="Numeric"/>
+                    <Button x:Name="btOk" Text="Validar resposta"
+                Clicked="btOk_Clicked"/>
+
+                    <Image x:Name="imResposta"
+                       Source="question.png"
+                       Aspect="Center"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+                    <HorizontalStackLayout Spacing="50">
+                        <Label x:Name="lbAcertou" FontSize="30"
+                               Text="Acertos: 0"/>
+                        <Label x:Name="lbErrou" FontSize="30"
+                               Text="Erros: 0"/>
+                    </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
