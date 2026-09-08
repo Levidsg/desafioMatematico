@@ -4,45 +4,77 @@
              x:Class="Aula18.MainPage">
 
     <ScrollView>
-        <VerticalStackLayout Padding="30,0" Spacing="25">
+        <VerticalStackLayout Padding="24" Spacing="16">
+
             <Label Text="Desafio Matemático"
-                   FontSize="32"
+                   FontSize="28"
+                   FontAttributes="Bold"
                    HorizontalOptions="Center"
-                   VerticalOptions="Start"
-                   TextColor="{StaticResource Levi}"/>
-            <Image Source="mathlogo.png" 
-                   Aspect="Center"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center"/>
-            <Label Text="Resolva a equação abaixo:"
-                   FontSize="18"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center"/>
-            <HorizontalStackLayout HorizontalOptions="Center">
-                <Label x:Name="lb1" FontSize="30" Text="5 " FontAttributes="Bold" TextColor="#4287f5"/>
-                <Label x:Name="lb2" FontSize="30" Text="x" FontAttributes="Bold" TextColor="#4287f5"/>
-                <Label x:Name="lb3" FontSize="30" Text=" 5" FontAttributes="Bold" TextColor="#4287f5"/>
-            </HorizontalStackLayout>
+                   TextColor="#4287f5" />
 
-                    <Entry x:Name="txR"
-                           Placeholder="Digite a resposta aqui"
-                           Keyboard="Numeric"/>
-                    <Button x:Name="btOk" Text="Validar resposta"
-                Clicked="btOk_Clicked"/>
+            <!-- Painel de Início / Dificuldade -->
+            <VerticalStackLayout x:Name="painelConfig" Spacing="12">
+                <Label Text="Selecione o nível de dificuldade:" FontSize="16" HorizontalOptions="Center" />
+                <Picker x:Name="pkDificuldade" SelectedIndex="0" Title="Dificuldade">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Fácil (Números de 1 a 10)</x:String>
+                            <x:String>Médio (Números de 1 a 50)</x:String>
+                            <x:String>Difícil (Números de 1 a 100)</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+                <Button Text="Iniciar Desafio" Clicked="OnIniciarPartidaClicked" />
+            </VerticalStackLayout>
 
-                    <Image x:Name="imResposta"
+            <!-- Painel Ativo do Jogo -->
+            <VerticalStackLayout x:Name="painelJogo" IsVisible="False" Spacing="14">
+
+                <Label x:Name="lbProgresso" Text="Questão 1 de 10" HorizontalOptions="Center" FontSize="14" />
+                <ProgressBar x:Name="pgProgresso" Progress="0.1" ProgressColor="#4287f5" />
+
+                <!-- Timer com Mudança de Cor -->
+                <Label x:Name="lbTimer" Text="Tempo: 30s" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                <ProgressBar x:Name="pgTempo" Progress="1" />
+
+                <Label x:Name="lbPontuacao" Text="Pontos: 0" FontSize="18" FontAttributes="Bold" TextColor="#2e7d32" HorizontalOptions="Center" />
+
+                <!-- Equação Central -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Label x:Name="lbNum1" FontSize="36" FontAttributes="Bold" TextColor="#4287f5"/>
+                    <Label x:Name="lbOperador" FontSize="36" FontAttributes="Bold" TextColor="#4287f5"/>
+                    <Label x:Name="lbNum2" FontSize="36" FontAttributes="Bold" TextColor="#4287f5"/>
+                    <Label Text="=" FontSize="36" FontAttributes="Bold" TextColor="#4287f5"/>
+                </HorizontalStackLayout>
+
+                <Entry x:Name="txR"
+                       Placeholder="Sua resposta"
+                       Keyboard="Numeric"
+                       HorizontalTextAlignment="Center"
+                       FontSize="20" />
+
+                <Button x:Name="btOk" 
+                        Text="Confirmar" 
+                        Clicked="btOk_Clicked" />
+
+                <Image x:Name="imResposta"
                        Source="question.png"
-                       Aspect="Center"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center"/>
+                       HeightRequest="50"
+                       HorizontalOptions="Center" />
 
-                    <HorizontalStackLayout Spacing="50">
-                        <Label x:Name="lbAcertou" FontSize="30"
-                               Text="Acertos: 0"/>
-                        <Label x:Name="lbErrou" FontSize="30"
-                               Text="Erros: 0"/>
-                    </HorizontalStackLayout>
+                <Label x:Name="lbPlacar" 
+                       Text="Acertos: 0 | Erros: 0" 
+                       FontSize="16" 
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Painel Fim de Jogo -->
+            <VerticalStackLayout x:Name="painelFimJogo" IsVisible="False" Spacing="16">
+                <Label Text="Partida Finalizada!" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#4287f5" />
+                <Label x:Name="lbResultadoFinal" FontSize="16" HorizontalTextAlignment="Center" LineHeight="1.3" />
+                <Button Text="Jogar Novamente" Clicked="OnIniciarPartidaClicked" />
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
